@@ -2,7 +2,7 @@ import React from "react";
 import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
-import { getDepartmentDownloads, ACCENT_COLORS } from "@/lib/selectors";
+import { getDepartmentDownloads, getAgentDownloads, ACCENT_COLORS, getDepartmentBySlug } from "@/lib/selectors";
 import { PackRow } from "@/components/PackRow";
 import { SectionHeader } from "@/components/SectionHeader";
 import skillsData from "@/data/skills.json";
@@ -11,6 +11,7 @@ export default function DownloadsScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const deptDownloads = getDepartmentDownloads();
+  const agentDownloads = getAgentDownloads();
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : 0;
 
@@ -47,6 +48,21 @@ export default function DownloadsScreen() {
           accent={ACCENT_COLORS[d.accent]}
         />
       ))}
+
+      <SectionHeader title="Individual Agent Packs" accent={colors.green} />
+      {agentDownloads.map((a) => {
+        const dept = getDepartmentBySlug(a.department);
+        const accent = dept ? ACCENT_COLORS[dept.accent] : colors.green;
+        return (
+          <PackRow
+            key={a.agentId}
+            label={a.label}
+            description={`${a.codename} · ${a.description}`}
+            url={a.url}
+            accent={accent}
+          />
+        );
+      })}
     </ScrollView>
   );
 }

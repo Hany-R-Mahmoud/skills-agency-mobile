@@ -1,5 +1,5 @@
 import React from "react";
-import { ActionSheetIOS, Alert, Linking, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Platform, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useColors } from "@/hooks/useColors";
@@ -17,24 +17,31 @@ export function PackRow({ label, description, url, size, accent }: PackRowProps)
 
   const handlePress = async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    if (Platform.OS === "ios") {
-      ActionSheetIOS.showActionSheetWithOptions(
-        {
-          options: ["Open in Browser", "Share URL", "Cancel"],
-          cancelButtonIndex: 2,
-          title: label,
-        },
-        async (idx) => {
-          if (idx === 0) await Linking.openURL(url);
-          if (idx === 1) await Linking.openURL(url);
-        }
-      );
-    } else {
+
+    if (Platform.OS === "web") {
       Alert.alert(label, description, [
-        { text: "Open in Browser", onPress: () => Linking.openURL(url) },
+        { text: "Open", onPress: () => Linking.openURL(url) },
         { text: "Cancel", style: "cancel" },
       ]);
+      return;
     }
+
+    Alert.alert(label, description, [
+      {
+        text: "Download / Open",
+        onPress: () => Linking.openURL(url),
+      },
+      {
+        text: "Share",
+        onPress: async () => {
+          try {
+            await Share.share({ message: `${label}: ${url}`, url });
+          } catch {
+          }
+        },
+      },
+      { text: "Cancel", style: "cancel" },
+    ]);
   };
 
   return (

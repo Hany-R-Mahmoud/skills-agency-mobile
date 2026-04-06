@@ -16,7 +16,11 @@ import { useColors } from "@/hooks/useColors";
 import { getAllDepartments, searchAgents, ACCENT_COLORS } from "@/lib/selectors";
 import { AgentCard } from "@/components/AgentCard";
 
-const STATUS_OPTS = ["", "online", "standby", "offline"];
+const STATUS_OPTS: { value: string; label: string }[] = [
+  { value: "", label: "ALL" },
+  { value: "online", label: "ONLINE" },
+  { value: "standby", label: "STANDBY" },
+];
 
 export default function AgentsScreen() {
   const colors = useColors();
@@ -86,6 +90,41 @@ export default function AgentsScreen() {
                   ]}
                 >
                   {d.slug === "" ? "ALL" : d.slug.toUpperCase()}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={[styles.filterScroll, { marginTop: 6 }]}
+          contentContainerStyle={styles.filterRow}
+        >
+          {STATUS_OPTS.map((opt) => {
+            const active = statusFilter === opt.value;
+            const statusColor =
+              opt.value === "online" ? colors.green :
+              opt.value === "standby" ? colors.amber : colors.primary;
+            return (
+              <Pressable
+                key={opt.value}
+                onPress={() => setStatusFilter(opt.value)}
+                style={[
+                  styles.filterChip,
+                  {
+                    borderColor: active ? statusColor : colors.borderDefault,
+                    backgroundColor: active ? statusColor + "18" : colors.surfaceLift,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.filterLabel,
+                    { color: active ? statusColor : colors.textTertiary, fontFamily: "JetBrainsMono_400Regular" },
+                  ]}
+                >
+                  {opt.label}
                 </Text>
               </Pressable>
             );
