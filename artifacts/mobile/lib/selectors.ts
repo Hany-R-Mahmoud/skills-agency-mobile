@@ -36,8 +36,8 @@ export function getSiteStats(): SiteStats {
   const totalPlaybooks = agents.reduce((sum, a) => sum + a.playbooks.length, 0);
   const onlineAgents = agents.filter((a) => a.status === "online").length;
   return {
-    totalAgents: skillsData.meta.totalAgents,
-    totalDepartments: skillsData.meta.totalDepartments,
+    totalAgents: agents.length,
+    totalDepartments: departments.length,
     totalPlaybooks,
     onlineAgents,
     version: skillsData.meta.version,

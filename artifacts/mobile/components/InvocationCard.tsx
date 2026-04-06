@@ -1,6 +1,7 @@
 import React from "react";
-import { Alert, Clipboard, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import type { AgentInvocation } from "@/lib/types";
 import { useColors } from "@/hooks/useColors";
@@ -15,15 +16,7 @@ export function InvocationCard({ invocation, accent }: InvocationCardProps) {
 
   const handleCopy = async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    if (Platform.OS === "web") {
-      try {
-        await navigator.clipboard.writeText(invocation.command);
-      } catch {
-        Clipboard.setString(invocation.command);
-      }
-    } else {
-      Clipboard.setString(invocation.command);
-    }
+    await Clipboard.setStringAsync(invocation.command);
     Alert.alert("Copied", "Invocation command copied to clipboard.");
   };
 
