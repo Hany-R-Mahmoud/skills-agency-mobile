@@ -59,7 +59,7 @@ export default function HomeScreen() {
             COMMAND{"\n"}FLOOR
           </Text>
           <Text style={[styles.heroSub, { color: colors.textSecondary, fontFamily: "Manrope_400Regular" }]}>
-            {stats.onlineAgents} agents online across {stats.totalDepartments} departments. Mission ready.
+            {stats.totalAgents} agents across {stats.totalDepartments} departments. {stats.onlineAgents} online.
           </Text>
           <View style={[styles.divider, { backgroundColor: colors.primary }]} />
         </View>
