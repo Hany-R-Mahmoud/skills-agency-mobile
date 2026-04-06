@@ -72,7 +72,7 @@ export default function DepartmentDetailScreen() {
         />
         <Pressable
           onPress={() => router.back()}
-          style={[styles.backBtn, { backgroundColor: colors.surfaceInset + "CC", borderColor: colors.borderDefault }]}
+          style={[styles.backBtn, { top: topPad + 4, backgroundColor: colors.surfaceInset + "CC", borderColor: colors.borderDefault }]}
         >
           <Feather name="arrow-left" size={18} color={colors.textPrimary} />
         </Pressable>
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   notFoundText: { fontSize: 16 },
   hero: { height: 300, position: "relative", justifyContent: "flex-end" },
   backBtn: {
-    position: "absolute", top: 16, left: 16,
+    position: "absolute", left: 16,
     width: 36, height: 36, borderRadius: 2, borderWidth: 1,
     alignItems: "center", justifyContent: "center",
   },
