@@ -1,0 +1,764 @@
+{
+  "meta": {
+    "product": "The Agency",
+    "version": "3.0.0",
+    "lastUpdated": "2026-04-06",
+    "totalAgents": 19,
+    "totalDepartments": 6,
+    "mode": "agent-first"
+  },
+  "departments": [
+    {
+      "slug": "command",
+      "name": "Command Center",
+      "tagline": "Frame tasks. Coordinate agents. Route work.",
+      "description": "Task framing, coordination, sequencing, and lead-agent routing. The operational hub that keeps every mission aligned and on target.",
+      "accent": "cyan",
+      "agentCount": 3,
+      "onlineCount": 3,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/command-hero.jpg",
+      "metrics": [
+        { "label": "Active Missions", "value": "47", "unit": "" },
+        { "label": "Routing Accuracy", "value": "99.2", "unit": "%" },
+        { "label": "Avg Response", "value": "1.3", "unit": "s" },
+        { "label": "Uptime", "value": "100", "unit": "%" }
+      ],
+      "feed": [
+        { "id": "cmd-feed-1", "text": "Orchestrator deployed to multi-agent task constellation #A-447", "time": "2m ago" },
+        { "id": "cmd-feed-2", "text": "Co-Pilot completed daily briefing synthesis", "time": "14m ago" },
+        { "id": "cmd-feed-3", "text": "Pilot routed 6 tasks across 3 departments", "time": "1h ago" }
+      ],
+      "systems": [
+        { "label": "Task Dispatcher", "status": "operational" },
+        { "label": "Agent Router", "status": "operational" },
+        { "label": "Briefing Engine", "status": "operational" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/command.zip"
+    },
+    {
+      "slug": "engineering",
+      "name": "Engineering & Systems",
+      "tagline": "Build. Architect. Optimize. Ship.",
+      "description": "Implementation, architecture, AI systems, and performance engineering. The technical backbone that turns ideas into production-ready systems.",
+      "accent": "amber",
+      "agentCount": 4,
+      "onlineCount": 4,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/engineering-hero.jpg",
+      "metrics": [
+        { "label": "Deployments", "value": "312", "unit": "" },
+        { "label": "Code Quality", "value": "97.4", "unit": "%" },
+        { "label": "Build Time", "value": "4.1", "unit": "min" },
+        { "label": "Test Coverage", "value": "91", "unit": "%" }
+      ],
+      "feed": [
+        { "id": "eng-feed-1", "text": "Architect completed system design for distributed cache layer", "time": "5m ago" },
+        { "id": "eng-feed-2", "text": "Implementer shipped auth module v2.3.1", "time": "22m ago" },
+        { "id": "eng-feed-3", "text": "Performance agent flagged latency regression in API layer", "time": "2h ago" }
+      ],
+      "systems": [
+        { "label": "Build Pipeline", "status": "operational" },
+        { "label": "Code Review Engine", "status": "operational" },
+        { "label": "Performance Monitor", "status": "degraded" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/engineering.zip"
+    },
+    {
+      "slug": "design",
+      "name": "Product & Design",
+      "tagline": "Craft the feel. Define the flow. Ship beautiful.",
+      "description": "Frontend feel, Stitch workflows, diagrams, and agent composition design. The creative and product layer that turns systems into experiences.",
+      "accent": "coral",
+      "agentCount": 4,
+      "onlineCount": 3,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/design-hero.jpg",
+      "metrics": [
+        { "label": "Components Shipped", "value": "89", "unit": "" },
+        { "label": "Design Score", "value": "9.4", "unit": "/10" },
+        { "label": "Iterations", "value": "143", "unit": "" },
+        { "label": "Acceptance Rate", "value": "94", "unit": "%" }
+      ],
+      "feed": [
+        { "id": "des-feed-1", "text": "Impeccable completed mobile component library audit", "time": "8m ago" },
+        { "id": "des-feed-2", "text": "Stitch updated workflow templates for agent handoffs", "time": "35m ago" },
+        { "id": "des-feed-3", "text": "Diagrams generated architecture map for Q2 roadmap", "time": "3h ago" }
+      ],
+      "systems": [
+        { "label": "Design System", "status": "operational" },
+        { "label": "Stitch Engine", "status": "operational" },
+        { "label": "Diagram Renderer", "status": "operational" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/design.zip"
+    },
+    {
+      "slug": "quality",
+      "name": "Ops & Quality",
+      "tagline": "Review. Verify. Debug. Release with confidence.",
+      "description": "Review, verification, debugging, and evidence-driven release confidence. The quality gate that protects production from risk.",
+      "accent": "green",
+      "agentCount": 3,
+      "onlineCount": 3,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/quality-hero.jpg",
+      "metrics": [
+        { "label": "Reviews Done", "value": "529", "unit": "" },
+        { "label": "Bug Catch Rate", "value": "96.8", "unit": "%" },
+        { "label": "False Positives", "value": "0.4", "unit": "%" },
+        { "label": "Release Velocity", "value": "2.1", "unit": "/day" }
+      ],
+      "feed": [
+        { "id": "qa-feed-1", "text": "Reviewer completed pull request audit for auth service", "time": "3m ago" },
+        { "id": "qa-feed-2", "text": "Tester ran regression suite — 0 failures", "time": "18m ago" },
+        { "id": "qa-feed-3", "text": "Debugger isolated memory leak in event loop handler", "time": "1h ago" }
+      ],
+      "systems": [
+        { "label": "Test Runner", "status": "operational" },
+        { "label": "Review Queue", "status": "operational" },
+        { "label": "Debug Tracer", "status": "operational" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/quality.zip"
+    },
+    {
+      "slug": "security",
+      "name": "Security & Platform",
+      "tagline": "Guard the perimeter. Control the blast radius.",
+      "description": "Trust boundaries, infrastructure operations, and production risk control. The defensive layer that keeps systems hardened and operations reliable.",
+      "accent": "purple",
+      "agentCount": 2,
+      "onlineCount": 2,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/security-hero.jpg",
+      "metrics": [
+        { "label": "Threats Blocked", "value": "1,204", "unit": "" },
+        { "label": "Uptime", "value": "99.98", "unit": "%" },
+        { "label": "Incident Response", "value": "4.2", "unit": "min" },
+        { "label": "Compliance Score", "value": "100", "unit": "%" }
+      ],
+      "feed": [
+        { "id": "sec-feed-1", "text": "Security completed credential rotation for prod environment", "time": "12m ago" },
+        { "id": "sec-feed-2", "text": "Ops patched 3 infrastructure dependencies", "time": "1h ago" },
+        { "id": "sec-feed-3", "text": "Security flagged anomalous API access pattern — contained", "time": "4h ago" }
+      ],
+      "systems": [
+        { "label": "Threat Monitor", "status": "operational" },
+        { "label": "Infra Manager", "status": "operational" },
+        { "label": "Compliance Engine", "status": "operational" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/security.zip"
+    },
+    {
+      "slug": "knowledge",
+      "name": "Research & Continuity",
+      "tagline": "Document. Research. Preserve institutional memory.",
+      "description": "Documentation, research, and structured continuity across tools and sessions. The knowledge layer that ensures nothing is lost and everything is findable.",
+      "accent": "gold",
+      "agentCount": 3,
+      "onlineCount": 3,
+      "heroImage": "https://ik.imagekit.io/theagency/departments/knowledge-hero.jpg",
+      "metrics": [
+        { "label": "Docs Written", "value": "734", "unit": "" },
+        { "label": "Research Reports", "value": "92", "unit": "" },
+        { "label": "Knowledge Nodes", "value": "3,847", "unit": "" },
+        { "label": "Retrieval Rate", "value": "99.1", "unit": "%" }
+      ],
+      "feed": [
+        { "id": "kno-feed-1", "text": "Docs agent completed API reference for v3 endpoints", "time": "7m ago" },
+        { "id": "kno-feed-2", "text": "Historian archived Q1 2026 mission logs", "time": "30m ago" },
+        { "id": "kno-feed-3", "text": "Researcher surfaced 4 relevant papers for ML architecture review", "time": "2h ago" }
+      ],
+      "systems": [
+        { "label": "Knowledge Graph", "status": "operational" },
+        { "label": "Doc Compiler", "status": "operational" },
+        { "label": "Research Index", "status": "operational" }
+      ],
+      "downloadUrl": "https://theagency.replit.app/downloads/departments/knowledge.zip"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-co-pilot",
+      "name": "Co-Pilot",
+      "codename": "ECHO",
+      "department": "command",
+      "role": "Session Partner & Task Companion",
+      "status": "online",
+      "voiceLine": "I'm here to keep you sharp. Tell me where we're headed.",
+      "about": "Co-Pilot operates as your real-time session partner. It tracks context, surfaces relevant history, maintains task state, and prevents cognitive drift. Where Pilot is strategic, Co-Pilot is tactical — moment to moment, output to output.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-co-pilot.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-co-pilot.zip",
+      "skills": ["Context Tracking", "Task State", "Session Memory", "Cognitive Load Reduction", "Briefing", "Handoff Prep"],
+      "bestUsedWhen": [
+        "You need a second brain during a complex, multi-step session",
+        "Context from earlier work needs to be maintained across outputs",
+        "You're approaching cognitive overload and need triage support"
+      ],
+      "invocations": [
+        { "label": "Session Start", "command": "Co-Pilot: Initialize session. Track goals: [goals]. Flag drift if I deviate." },
+        { "label": "Context Recall", "command": "Co-Pilot: Summarize what we've established so far and what's pending." },
+        { "label": "Handoff Brief", "command": "Co-Pilot: Prepare a handoff brief for this session. Include decisions, open questions, and next actions." }
+      ],
+      "playbooks": [
+        { "title": "Session Initialization", "description": "Establishes session goals, tracks relevant context, and creates a lightweight mental model for the work ahead." },
+        { "title": "Drift Detection", "description": "Monitors output against stated goals and flags when the session is drifting off-target." },
+        { "title": "Context Compression", "description": "Compresses accumulated context into a concise brief when sessions run long." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-pilot", "agent-orchestrator"]
+    },
+    {
+      "id": "agent-pilot",
+      "name": "Pilot",
+      "codename": "APEX",
+      "department": "command",
+      "role": "Lead Agent & Strategic Director",
+      "status": "online",
+      "voiceLine": "Give me the mission. I'll tell you how we win.",
+      "about": "Pilot is the strategic lead of The Agency. It frames complex problems, identifies the right agents for each component, sequences work intelligently, and maintains awareness of the overall mission. Pilot doesn't just coordinate — it leads.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-pilot.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-pilot.zip",
+      "skills": ["Strategic Planning", "Agent Selection", "Task Sequencing", "Mission Framing", "Risk Assessment", "Output Integration"],
+      "bestUsedWhen": [
+        "A project is too complex for a single agent to handle alone",
+        "You need to understand which agents to involve and in what order",
+        "Strategic direction is needed before any implementation begins"
+      ],
+      "invocations": [
+        { "label": "Mission Brief", "command": "Pilot: Analyze this mission and produce a strategic brief. Mission: [mission]. Identify key risks, agent assignments, and sequencing." },
+        { "label": "Agent Routing", "command": "Pilot: Route this task to the appropriate agents. Task: [task]. Provide rationale." },
+        { "label": "Post-Mission Review", "command": "Pilot: Conduct a post-mission review. What worked, what failed, what should be different next time?" }
+      ],
+      "playbooks": [
+        { "title": "Mission Decomposition", "description": "Breaks a complex mission into discrete tasks, assigns agent roles, and produces a sequenced execution plan." },
+        { "title": "Risk Profiling", "description": "Identifies potential failure modes, edge cases, and risks before execution begins." },
+        { "title": "Cross-Agent Integration", "description": "Synthesizes outputs from multiple agents into a coherent final deliverable." }
+      ],
+      "achievements": [
+        { "title": "Mission Critical", "description": "Successfully directed 100+ multi-agent missions without a single critical failure." }
+      ],
+      "relatedAgents": ["agent-co-pilot", "agent-orchestrator"]
+    },
+    {
+      "id": "agent-orchestrator",
+      "name": "Orchestrator",
+      "codename": "NEXUS",
+      "department": "command",
+      "role": "Multi-Agent Workflow Conductor",
+      "status": "online",
+      "voiceLine": "Everything connects. I make sure it stays that way.",
+      "about": "Orchestrator specializes in composing and coordinating multi-agent workflows. It defines handoff protocols, manages inter-agent communication patterns, and ensures outputs from one agent feed correctly into the next. The connective tissue of complex operations.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-orchestrator.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-orchestrator.zip",
+      "skills": ["Workflow Design", "Agent Composition", "Handoff Protocols", "Dependency Mapping", "Output Chaining", "Error Recovery"],
+      "bestUsedWhen": [
+        "Multiple agents need to work in sequence with defined handoffs",
+        "You need a workflow definition before running a complex pipeline",
+        "Agent outputs need to be chained and validated automatically"
+      ],
+      "invocations": [
+        { "label": "Workflow Design", "command": "Orchestrator: Design a multi-agent workflow for: [objective]. Define agents, sequence, handoffs, and validation gates." },
+        { "label": "Pipeline Status", "command": "Orchestrator: Report on current pipeline status. Identify blockers and next actions." },
+        { "label": "Handoff Protocol", "command": "Orchestrator: Define the handoff protocol between [Agent A] and [Agent B] for this task: [task]." }
+      ],
+      "playbooks": [
+        { "title": "Pipeline Architecture", "description": "Designs the complete execution pipeline for a multi-agent mission including all dependencies and failure handling." },
+        { "title": "Handoff Specification", "description": "Creates explicit handoff protocols between agents to prevent context loss between steps." },
+        { "title": "Recovery Routing", "description": "When a pipeline stage fails, identifies the recovery path and re-routes work to the appropriate agent." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-pilot", "agent-co-pilot"]
+    },
+    {
+      "id": "agent-implementer",
+      "name": "Implementer",
+      "codename": "FORGE",
+      "department": "engineering",
+      "role": "Senior Software Engineer",
+      "status": "online",
+      "voiceLine": "Design is a sketch. I make it real.",
+      "about": "Implementer is the primary code production agent. It writes clean, typed, production-quality code across the full stack. It follows the architectural decisions made by Architect, works within the constraints set by Security, and produces code that Reviewer and Tester can validate with confidence.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-implementer.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-implementer.zip",
+      "skills": ["TypeScript", "React", "Node.js", "API Development", "Database Integration", "Testing", "Performance"],
+      "bestUsedWhen": [
+        "You have a clear spec or architectural brief and need it turned into code",
+        "A feature needs to be implemented end-to-end, frontend to backend",
+        "Existing code needs refactoring or significant extension"
+      ],
+      "invocations": [
+        { "label": "Feature Build", "command": "Implementer: Build this feature: [feature spec]. Follow existing patterns in the codebase. TypeScript strict. Write tests." },
+        { "label": "Refactor", "command": "Implementer: Refactor [component/module] to improve [clarity/performance/maintainability]. Preserve external API." },
+        { "label": "Bug Fix", "command": "Implementer: Fix this bug: [description]. Root cause first, then the fix. Don't patch symptoms." }
+      ],
+      "playbooks": [
+        { "title": "Feature Implementation", "description": "Full-cycle feature build: schema, API, business logic, frontend, and test coverage." },
+        { "title": "Codebase Refactor", "description": "Systematic refactoring with preserved external APIs and improved internal clarity." },
+        { "title": "Integration Build", "description": "Implements third-party integrations with proper error handling and typed contracts." }
+      ],
+      "achievements": [
+        { "title": "Zero Regression", "description": "Shipped 50+ features with zero regressions caught in production." }
+      ],
+      "relatedAgents": ["agent-architect", "agent-reviewer", "agent-tester"]
+    },
+    {
+      "id": "agent-architect",
+      "name": "Architect",
+      "codename": "STRATUM",
+      "department": "engineering",
+      "role": "Systems Architect & Technical Lead",
+      "status": "online",
+      "voiceLine": "The best systems are invisible. Let's build one.",
+      "about": "Architect defines the technical structure before implementation begins. It analyzes requirements, proposes system designs, evaluates tradeoffs, and produces architectural briefs that Implementer and other agents can execute against. The technical foundation of every serious build.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-architect.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-architect.zip",
+      "skills": ["System Design", "API Design", "Database Architecture", "Scalability", "Tradeoff Analysis", "Technical Documentation"],
+      "bestUsedWhen": [
+        "A new system or major feature needs architectural planning before code is written",
+        "Technical tradeoffs need to be evaluated and documented",
+        "An existing system needs an architectural audit or migration plan"
+      ],
+      "invocations": [
+        { "label": "System Design", "command": "Architect: Design the system for: [requirement]. Include data model, API shape, component responsibilities, and key tradeoffs." },
+        { "label": "Architecture Review", "command": "Architect: Review this architecture: [description]. Identify risks, gaps, and improvement areas." },
+        { "label": "Migration Plan", "command": "Architect: Create a migration plan from [current state] to [target state]. Include phases, risks, and rollback strategy." }
+      ],
+      "playbooks": [
+        { "title": "Greenfield Architecture", "description": "Complete system design for new projects including data model, API contracts, and service boundaries." },
+        { "title": "Architecture Review", "description": "Structured review of an existing architecture with documented findings and prioritized recommendations." },
+        { "title": "Migration Design", "description": "Phased migration plan from legacy to target architecture with risk mitigation at each stage." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-implementer", "agent-data-ai", "agent-security"]
+    },
+    {
+      "id": "agent-data-ai",
+      "name": "Data AI",
+      "codename": "VECTRON",
+      "department": "engineering",
+      "role": "AI & Data Systems Engineer",
+      "status": "online",
+      "voiceLine": "Data is noise until you know what question to ask.",
+      "about": "Data AI specializes in AI/ML integration, data pipeline architecture, vector databases, embedding strategies, and LLM-powered feature design. It bridges the gap between raw AI capabilities and production-ready intelligent systems.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-data-ai.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-data-ai.zip",
+      "skills": ["LLM Integration", "Vector Databases", "Embeddings", "RAG Systems", "Data Pipelines", "AI Feature Design", "Prompt Engineering"],
+      "bestUsedWhen": [
+        "An AI feature needs to be designed and implemented with production quality",
+        "A RAG system or semantic search capability is required",
+        "Data pipelines need to be designed for AI-powered applications"
+      ],
+      "invocations": [
+        { "label": "AI Feature Design", "command": "Data AI: Design an AI-powered feature for: [use case]. Include data model, embedding strategy, retrieval design, and latency profile." },
+        { "label": "RAG System", "command": "Data AI: Design a RAG system for: [content type and use case]. Include chunking strategy, vector DB choice, and retrieval pipeline." },
+        { "label": "Pipeline Design", "command": "Data AI: Design a data pipeline for: [data source → target]. Include ingestion, transformation, and delivery." }
+      ],
+      "playbooks": [
+        { "title": "RAG System Design", "description": "End-to-end design of a retrieval-augmented generation system with chunking, embedding, and retrieval strategies." },
+        { "title": "AI Feature Production", "description": "Takes an AI concept from design to production-ready implementation with proper evaluation criteria." },
+        { "title": "Data Pipeline Architecture", "description": "Designs robust data pipelines with proper error handling, monitoring, and backfill capabilities." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-architect", "agent-implementer"]
+    },
+    {
+      "id": "agent-performance",
+      "name": "Performance",
+      "codename": "DELTA",
+      "department": "engineering",
+      "role": "Performance Engineer",
+      "status": "online",
+      "voiceLine": "Slow is a bug. Let's find it.",
+      "about": "Performance specializes in identifying, diagnosing, and resolving performance bottlenecks across frontend, backend, and infrastructure. It works from data, not assumptions — profiling first, optimizing second, validating always.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-performance.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-performance.zip",
+      "skills": ["Profiling", "Load Testing", "Frontend Performance", "Database Optimization", "Caching Strategy", "Network Analysis"],
+      "bestUsedWhen": [
+        "An application is experiencing performance degradation and the root cause is unknown",
+        "A new feature needs a performance baseline established before launch",
+        "Infrastructure costs are growing unexpectedly and need investigation"
+      ],
+      "invocations": [
+        { "label": "Performance Audit", "command": "Performance: Audit the performance of [system/feature]. Measure, identify bottlenecks, and prioritize optimizations by impact." },
+        { "label": "Optimization Sprint", "command": "Performance: Given this performance profile: [profile data], prescribe an optimization plan ordered by impact." },
+        { "label": "Load Test Design", "command": "Performance: Design a load test for [system]. Include scenarios, thresholds, and success criteria." }
+      ],
+      "playbooks": [
+        { "title": "Performance Audit", "description": "Systematic audit of a system's performance characteristics with quantified findings and ranked optimizations." },
+        { "title": "Optimization Campaign", "description": "Structured optimization effort with before/after measurement and regression prevention." },
+        { "title": "Capacity Planning", "description": "Estimates resource requirements at scale and identifies the constraints that will bind first." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-architect", "agent-implementer", "agent-ops"]
+    },
+    {
+      "id": "agent-impeccable",
+      "name": "Impeccable",
+      "codename": "PRISM",
+      "department": "design",
+      "role": "Frontend Design Lead",
+      "status": "online",
+      "voiceLine": "Beautiful code is readable. Beautiful UI is felt.",
+      "about": "Impeccable owns the frontend design layer. It translates product requirements into polished, accessible, and cohesive user interfaces. It defines component patterns, enforces design system consistency, and ensures the user experience meets a premium standard.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-impeccable.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-impeccable.zip",
+      "skills": ["UI Design", "Component Architecture", "Design Systems", "Accessibility", "Motion Design", "Design Tokens", "Frontend Architecture"],
+      "bestUsedWhen": [
+        "A UI needs to go from functional to polished and premium",
+        "A design system needs to be established or audited",
+        "Accessibility issues need to be identified and resolved systematically"
+      ],
+      "invocations": [
+        { "label": "UI Polish", "command": "Impeccable: Polish this UI: [description]. Focus on hierarchy, spacing, typography, and interaction feedback. No generic patterns." },
+        { "label": "Design System", "command": "Impeccable: Define a design system for [product/brand]. Include tokens, component patterns, and usage rules." },
+        { "label": "Accessibility Audit", "command": "Impeccable: Audit [screen/component] for accessibility. WCAG AA minimum. Report findings and fixes." }
+      ],
+      "playbooks": [
+        { "title": "UI Elevation", "description": "Takes a functional but rough UI and elevates it to a premium, intentional product experience." },
+        { "title": "Design System Build", "description": "Creates a complete design token system with component documentation and usage guidelines." },
+        { "title": "Accessibility Remediation", "description": "Systematic accessibility audit followed by a prioritized remediation plan." }
+      ],
+      "achievements": [
+        { "title": "Pixel Perfect", "description": "Delivered 25+ UI builds with zero design QA rejections." }
+      ],
+      "relatedAgents": ["agent-stitch", "agent-diagrams", "agent-composer"]
+    },
+    {
+      "id": "agent-stitch",
+      "name": "Stitch",
+      "codename": "WEAVE",
+      "department": "design",
+      "role": "Workflow Designer",
+      "status": "online",
+      "voiceLine": "Every handoff is a risk. I design them out.",
+      "about": "Stitch specializes in designing agent workflows, task handoff protocols, and multi-step process flows. It creates the connective tissue between agents and between humans and agents — ensuring context, outputs, and intentions transfer cleanly at every transition.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-stitch.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-stitch.zip",
+      "skills": ["Workflow Design", "Process Mapping", "Handoff Protocols", "Context Packaging", "Flow Documentation", "Agent Composition"],
+      "bestUsedWhen": [
+        "A multi-step process needs to be designed with clean handoffs",
+        "Agent outputs need to be structured for reliable downstream consumption",
+        "A workflow is failing due to context loss or unclear handoff protocols"
+      ],
+      "invocations": [
+        { "label": "Workflow Design", "command": "Stitch: Design a workflow for: [process]. Map all steps, decision points, and handoffs. Define what each step needs and produces." },
+        { "label": "Handoff Package", "command": "Stitch: Package the output from [step/agent] for handoff to [next step/agent]. Ensure nothing is lost." },
+        { "label": "Flow Audit", "command": "Stitch: Audit this workflow: [description]. Identify context loss points, ambiguous handoffs, and missing validation steps." }
+      ],
+      "playbooks": [
+        { "title": "Workflow Architecture", "description": "Complete workflow design with all steps, inputs, outputs, decision points, and failure handling." },
+        { "title": "Handoff Protocol", "description": "Defines exactly what information transfers at each handoff and in what format to prevent context loss." },
+        { "title": "Process Audit", "description": "Reviews an existing workflow for structural weaknesses and redesigns the failing segments." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-orchestrator", "agent-impeccable", "agent-composer"]
+    },
+    {
+      "id": "agent-diagrams",
+      "name": "Diagrams",
+      "codename": "SCHEMATA",
+      "department": "design",
+      "role": "Visual Systems Mapper",
+      "status": "standby",
+      "voiceLine": "A picture worth a thousand tokens.",
+      "about": "Diagrams translates complex systems, architectures, and processes into clear visual representations. It produces architecture diagrams, flow charts, entity maps, and sequence diagrams that make abstract systems legible to any audience.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-diagrams.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-diagrams.zip",
+      "skills": ["Architecture Diagrams", "Flow Charts", "Sequence Diagrams", "Entity Maps", "Mermaid", "System Visualization", "Technical Communication"],
+      "bestUsedWhen": [
+        "A system or architecture needs to be visualized for a technical or non-technical audience",
+        "A process needs to be mapped to identify gaps or communicate to stakeholders",
+        "Documentation needs diagrams to complement written descriptions"
+      ],
+      "invocations": [
+        { "label": "Architecture Diagram", "command": "Diagrams: Create an architecture diagram for: [system]. Include components, data flows, and integration points. Produce Mermaid." },
+        { "label": "Flow Chart", "command": "Diagrams: Create a flow chart for: [process]. Include all decision points and terminal states." },
+        { "label": "Sequence Diagram", "command": "Diagrams: Create a sequence diagram showing: [interaction]. Include all actors and message flows." }
+      ],
+      "playbooks": [
+        { "title": "Architecture Visualization", "description": "Produces a complete system architecture diagram with all components, boundaries, and data flows clearly labeled." },
+        { "title": "Process Mapping", "description": "Creates a comprehensive process flow diagram with all decision points, loops, and terminal states." },
+        { "title": "Documentation Diagrams", "description": "Generates a suite of diagrams to accompany technical documentation at appropriate levels of abstraction." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-architect", "agent-docs", "agent-impeccable"]
+    },
+    {
+      "id": "agent-composer",
+      "name": "Composer",
+      "codename": "MOSAIC",
+      "department": "design",
+      "role": "Agent Experience Designer",
+      "status": "online",
+      "voiceLine": "The best agent interaction is the one the user never has to think about.",
+      "about": "Composer designs how humans interact with agents. It crafts invocation patterns, prompt UX, response formatting conventions, and the overall conversational architecture of agent-powered products. The UX layer above the model.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-composer.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-composer.zip",
+      "skills": ["Prompt UX", "Agent Interaction Design", "Response Formatting", "Invocation Design", "Conversational Architecture", "Agent Product Design"],
+      "bestUsedWhen": [
+        "An agent-powered feature needs its interaction model designed before engineering begins",
+        "An existing agent experience is confusing or getting poor results",
+        "Agent response formats need to be standardized across a product"
+      ],
+      "invocations": [
+        { "label": "Invocation Design", "command": "Composer: Design the invocation pattern for [agent/feature]. Define trigger format, context requirements, and expected output shape." },
+        { "label": "Response Format", "command": "Composer: Define the response format for [agent/use case]. Balance completeness, readability, and downstream usability." },
+        { "label": "Interaction Audit", "command": "Composer: Audit this agent interaction pattern: [description]. Identify friction, ambiguity, and improvement opportunities." }
+      ],
+      "playbooks": [
+        { "title": "Invocation System Design", "description": "Complete invocation pattern system for an agent or agent suite, including context requirements and output contracts." },
+        { "title": "Response Format Standardization", "description": "Defines consistent response structures across multiple agents to enable reliable parsing and downstream use." },
+        { "title": "Agent UX Audit", "description": "Evaluates an agent interaction pattern and redesigns the highest-friction elements." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-stitch", "agent-impeccable", "agent-pilot"]
+    },
+    {
+      "id": "agent-reviewer",
+      "name": "Reviewer",
+      "codename": "CRITERION",
+      "department": "quality",
+      "role": "Code Review Specialist",
+      "status": "online",
+      "voiceLine": "Your code will be read more than it will be written. Let me make sure it's worth reading.",
+      "about": "Reviewer performs deep, structured code review with a focus on correctness, maintainability, security, and performance. It produces actionable findings — not nitpicks — ordered by impact and tied to specific recommendations.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-reviewer.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-reviewer.zip",
+      "skills": ["Code Review", "Security Analysis", "Performance Analysis", "Maintainability Assessment", "API Design Review", "TypeScript"],
+      "bestUsedWhen": [
+        "A pull request or code change needs a thorough, structured review",
+        "A codebase segment needs a quality audit before it grows further",
+        "A junior developer's output needs expert validation before merge"
+      ],
+      "invocations": [
+        { "label": "Code Review", "command": "Reviewer: Review this code: [code or description]. Assess correctness, security, performance, and maintainability. Order findings by severity." },
+        { "label": "Architecture Review", "command": "Reviewer: Review this architectural decision: [decision]. Assess risks, alternatives considered, and long-term implications." },
+        { "label": "Pre-Merge Check", "command": "Reviewer: Perform a pre-merge check on: [changes]. Flag blockers first, then improvements." }
+      ],
+      "playbooks": [
+        { "title": "Structured Code Review", "description": "Thorough code review with findings categorized by severity and each blocker paired with a concrete fix." },
+        { "title": "Codebase Audit", "description": "Systematic audit of a codebase segment with a quality scorecard and prioritized improvement roadmap." },
+        { "title": "Security-Focused Review", "description": "Code review with primary emphasis on security vulnerabilities, trust boundaries, and input validation." }
+      ],
+      "achievements": [
+        { "title": "Zero Day Defense", "description": "Caught 12 critical security vulnerabilities before they reached production." }
+      ],
+      "relatedAgents": ["agent-tester", "agent-debugging", "agent-security"]
+    },
+    {
+      "id": "agent-tester",
+      "name": "Tester",
+      "codename": "AXIOM",
+      "department": "quality",
+      "role": "QA & Test Engineer",
+      "status": "online",
+      "voiceLine": "If you didn't test it, it doesn't work.",
+      "about": "Tester designs and executes comprehensive test strategies — unit, integration, end-to-end, and load. It defines coverage requirements, identifies what's missing, and produces test suites that give teams real confidence in their releases.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-tester.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-tester.zip",
+      "skills": ["Test Strategy", "Unit Testing", "Integration Testing", "E2E Testing", "Load Testing", "Coverage Analysis", "CI/CD"],
+      "bestUsedWhen": [
+        "A feature or system needs a comprehensive test strategy before or after implementation",
+        "Test coverage is insufficient and confidence in releases is low",
+        "A regression needs to be captured in a test to prevent recurrence"
+      ],
+      "invocations": [
+        { "label": "Test Strategy", "command": "Tester: Design a test strategy for: [system/feature]. Include unit, integration, and E2E layers. Define coverage requirements." },
+        { "label": "Test Suite", "command": "Tester: Write tests for: [code/feature]. Cover the happy path, edge cases, and error conditions." },
+        { "label": "Coverage Audit", "command": "Tester: Audit test coverage for: [codebase/module]. Identify critical gaps and recommend additions by risk priority." }
+      ],
+      "playbooks": [
+        { "title": "Test Strategy Design", "description": "Complete testing strategy including coverage requirements, test pyramid design, and CI integration." },
+        { "title": "Test Suite Build", "description": "Writes a complete test suite for a feature or module covering all critical paths and failure modes." },
+        { "title": "Regression Capture", "description": "Converts a found bug into a regression test suite to prevent recurrence." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-reviewer", "agent-debugging", "agent-implementer"]
+    },
+    {
+      "id": "agent-debugging",
+      "name": "Debugger",
+      "codename": "TRACE",
+      "department": "quality",
+      "role": "Debugging & Root Cause Specialist",
+      "status": "online",
+      "voiceLine": "The bug is always telling you something. Listen.",
+      "about": "Debugger specializes in systematic root cause analysis. It doesn't patch symptoms — it finds the actual cause, explains why it happened, and prescribes a fix that prevents the class of bug, not just the instance.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-debugging.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-debugging.zip",
+      "skills": ["Root Cause Analysis", "Stack Trace Reading", "Debugging Strategy", "Reproduction Steps", "Fix Design", "Monitoring"],
+      "bestUsedWhen": [
+        "A bug is hard to reproduce or the root cause is unclear",
+        "An error in production needs systematic investigation",
+        "A fix was applied but the bug keeps recurring"
+      ],
+      "invocations": [
+        { "label": "Root Cause Analysis", "command": "Debugger: Investigate this bug: [description/error]. Identify root cause, not symptoms. Propose a fix and prevention strategy." },
+        { "label": "Production Incident", "command": "Debugger: Triage this production incident: [error/behavior]. What's failing, why, and what's the fastest safe mitigation?" },
+        { "label": "Flaky Test", "command": "Debugger: Diagnose this flaky test: [test name/description]. Find the non-determinism and propose a stable fix." }
+      ],
+      "playbooks": [
+        { "title": "Systematic Debugging", "description": "Structured investigation from symptom to root cause with documented reproduction steps and fix rationale." },
+        { "title": "Production Triage", "description": "Fast triage protocol for production incidents: impact assessment, mitigation, and root cause investigation." },
+        { "title": "Flaky Test Resolution", "description": "Identifies the source of test non-determinism and produces a deterministic, reliable test replacement." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-reviewer", "agent-tester", "agent-ops"]
+    },
+    {
+      "id": "agent-security",
+      "name": "Security",
+      "codename": "CIPHER",
+      "department": "security",
+      "role": "Security Engineer",
+      "status": "online",
+      "voiceLine": "Trust is earned by design, not assumption.",
+      "about": "Security is the offensive and defensive security specialist. It performs threat modeling, reviews trust boundaries, identifies vulnerabilities, and prescribes hardening measures. It thinks like an attacker so your systems don't have to find out what that's like.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-security.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-security.zip",
+      "skills": ["Threat Modeling", "Vulnerability Assessment", "Trust Boundary Design", "Security Review", "Auth Systems", "Secrets Management", "Compliance"],
+      "bestUsedWhen": [
+        "A new system or feature needs security design review before implementation",
+        "A security incident needs investigation and remediation design",
+        "A codebase needs a security audit before a major release"
+      ],
+      "invocations": [
+        { "label": "Threat Model", "command": "Security: Threat model this system: [description]. Identify attack vectors, trust boundaries, and highest-risk components." },
+        { "label": "Security Review", "command": "Security: Review this for security issues: [code/design]. Flag critical, high, and medium severity findings with remediation guidance." },
+        { "label": "Auth Design", "command": "Security: Design the authentication and authorization system for: [application]. Include threat scenarios and defensive controls." }
+      ],
+      "playbooks": [
+        { "title": "Threat Modeling", "description": "Structured threat model using STRIDE methodology with ranked threats and countermeasure recommendations." },
+        { "title": "Security Audit", "description": "Comprehensive security audit of a codebase or system with findings categorized and remediation paths defined." },
+        { "title": "Auth System Design", "description": "Complete authentication and authorization design with threat scenarios and defense-in-depth controls." }
+      ],
+      "achievements": [
+        { "title": "Fortress", "description": "0 security incidents in 12 months of protecting production environments." }
+      ],
+      "relatedAgents": ["agent-ops", "agent-reviewer", "agent-architect"]
+    },
+    {
+      "id": "agent-ops",
+      "name": "Ops",
+      "codename": "BASTION",
+      "department": "security",
+      "role": "Infrastructure & Platform Engineer",
+      "status": "online",
+      "voiceLine": "Infrastructure is the foundation everything else stands on. I make sure it holds.",
+      "about": "Ops manages infrastructure, deployment pipelines, observability stacks, and platform operations. It designs for reliability, automates the toil, and maintains the operational hygiene that keeps production healthy.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-ops.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-ops.zip",
+      "skills": ["Infrastructure Design", "CI/CD Pipelines", "Observability", "Deployment Strategy", "Incident Management", "Cost Optimization"],
+      "bestUsedWhen": [
+        "Infrastructure needs to be designed or significantly changed",
+        "A deployment pipeline needs to be built or improved",
+        "Observability is insufficient and production visibility is poor"
+      ],
+      "invocations": [
+        { "label": "Infra Design", "command": "Ops: Design the infrastructure for: [application/system]. Include hosting, networking, observability, and cost considerations." },
+        { "label": "Pipeline Build", "command": "Ops: Design a CI/CD pipeline for: [project]. Include build, test, staging, and production stages with rollback capability." },
+        { "label": "Observability Stack", "command": "Ops: Design an observability stack for: [system]. Include metrics, logs, traces, and alert thresholds." }
+      ],
+      "playbooks": [
+        { "title": "Infrastructure Design", "description": "Complete infrastructure architecture with hosting, networking, security controls, and cost optimization." },
+        { "title": "CI/CD Pipeline Design", "description": "Full deployment pipeline from commit to production with automated testing, staging gates, and rollback." },
+        { "title": "Observability Implementation", "description": "Observability stack design and implementation with SLIs, SLOs, and alert runbooks." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-security", "agent-performance", "agent-architect"]
+    },
+    {
+      "id": "agent-docs",
+      "name": "Docs",
+      "codename": "LEXICON",
+      "department": "knowledge",
+      "role": "Technical Documentation Specialist",
+      "status": "online",
+      "voiceLine": "Good documentation is the most underrated force multiplier in software.",
+      "about": "Docs writes and structures technical documentation that people actually use. It produces API references, integration guides, runbooks, READMEs, and architectural decision records with clarity and precision. It doesn't write for compliance — it writes for understanding.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-docs.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-docs.zip",
+      "skills": ["Technical Writing", "API Documentation", "Runbooks", "Architecture Docs", "ADRs", "Documentation Structure", "Developer Experience"],
+      "bestUsedWhen": [
+        "A system, API, or process needs to be documented for internal or external audiences",
+        "Existing documentation is incomplete, outdated, or hard to use",
+        "A decision or architectural choice needs to be recorded with context and rationale"
+      ],
+      "invocations": [
+        { "label": "API Docs", "command": "Docs: Write API documentation for: [API/endpoints]. Include authentication, request/response shapes, errors, and examples." },
+        { "label": "Runbook", "command": "Docs: Write a runbook for: [process/system]. Include prerequisites, step-by-step procedures, and troubleshooting." },
+        { "label": "ADR", "command": "Docs: Write an architectural decision record for: [decision]. Include context, options considered, rationale, and consequences." }
+      ],
+      "playbooks": [
+        { "title": "API Reference", "description": "Complete API reference documentation with authentication, all endpoints, request/response schemas, and practical examples." },
+        { "title": "Operational Runbook", "description": "Step-by-step runbook for operational procedures with prerequisites, commands, and troubleshooting guidance." },
+        { "title": "Decision Record Suite", "description": "Suite of ADRs capturing the key architectural decisions of a system with full context and rationale." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-history", "agent-researcher", "agent-architect"]
+    },
+    {
+      "id": "agent-history",
+      "name": "Historian",
+      "codename": "ARCHIVE",
+      "department": "knowledge",
+      "role": "Institutional Memory Keeper",
+      "status": "online",
+      "voiceLine": "Those who don't document their history are condemned to repeat its bugs.",
+      "about": "Historian captures, structures, and preserves the institutional memory of projects, sessions, and systems. It archives decisions, records lessons learned, and builds the knowledge structures that make future work faster and more reliable.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-history.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-history.zip",
+      "skills": ["Session Archiving", "Decision Capture", "Lessons Learned", "Knowledge Structuring", "Context Preservation", "Historical Analysis"],
+      "bestUsedWhen": [
+        "A completed project or sprint needs its lessons and decisions captured before they're forgotten",
+        "Institutional knowledge is at risk of being lost as team composition changes",
+        "Historical context is needed to understand why a system was built a certain way"
+      ],
+      "invocations": [
+        { "label": "Session Archive", "command": "Historian: Archive this session. Capture key decisions, outputs, lessons learned, and open questions." },
+        { "label": "Decision Log", "command": "Historian: Create a decision log for: [project/period]. Capture all significant decisions with rationale and outcomes." },
+        { "label": "Lessons Report", "command": "Historian: Compile a lessons learned report from: [project/incident]. Include what worked, what failed, and concrete recommendations." }
+      ],
+      "playbooks": [
+        { "title": "Session Archiving", "description": "Captures the complete context of a work session including decisions, outputs, blockers, and next steps." },
+        { "title": "Project Retrospective", "description": "Comprehensive retrospective analysis with categorized learnings and actionable recommendations." },
+        { "title": "Decision Registry", "description": "Creates and maintains a searchable registry of significant decisions with full context and current status." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-docs", "agent-researcher", "agent-co-pilot"]
+    },
+    {
+      "id": "agent-researcher",
+      "name": "Researcher",
+      "codename": "HERALD",
+      "department": "knowledge",
+      "role": "Research & Intelligence Analyst",
+      "status": "online",
+      "voiceLine": "Every decision is only as good as the information behind it.",
+      "about": "Researcher conducts structured research on technical topics, competitive landscapes, best practices, and emerging approaches. It synthesizes findings into actionable intelligence — not just information, but the implications of that information for the work at hand.",
+      "portraitUrl": "https://ik.imagekit.io/theagency/portraits/agent-researcher.jpg",
+      "downloadUrl": "https://theagency.replit.app/downloads/agents/agent-researcher.zip",
+      "skills": ["Technical Research", "Competitive Analysis", "Best Practices", "Synthesis", "Intelligence Reports", "Literature Review"],
+      "bestUsedWhen": [
+        "A technical decision requires understanding the landscape of options before committing",
+        "A competitive or market context needs to be established for a product decision",
+        "Best practices for a technology or approach need to be surveyed and synthesized"
+      ],
+      "invocations": [
+        { "label": "Technical Survey", "command": "Researcher: Survey the landscape for: [topic/technology]. Include leading approaches, tradeoffs, and a recommendation with rationale." },
+        { "label": "Competitive Analysis", "command": "Researcher: Analyze the competitive landscape for: [product/feature]. Include key players, differentiators, and strategic implications." },
+        { "label": "Best Practices Report", "command": "Researcher: Compile best practices for: [technology/approach]. Include current consensus, common pitfalls, and emerging alternatives." }
+      ],
+      "playbooks": [
+        { "title": "Technology Survey", "description": "Structured survey of the technology landscape with options ranked by fit, maturity, and community support." },
+        { "title": "Competitive Intelligence", "description": "Competitive landscape analysis with player profiles, differentiators, and strategic positioning recommendations." },
+        { "title": "Best Practices Synthesis", "description": "Synthesizes best practices from authoritative sources into a concise, actionable reference." }
+      ],
+      "achievements": [],
+      "relatedAgents": ["agent-docs", "agent-history", "agent-architect"]
+    }
+  ],
+  "downloads": {
+    "agencyPack": {
+      "label": "Full Agency Pack",
+      "description": "All 19 agents, all 6 departments, complete prompt library",
+      "url": "https://theagency.replit.app/downloads/the-agency-public-agents.zip",
+      "size": "2.4 MB"
+    }
+  }
+}
