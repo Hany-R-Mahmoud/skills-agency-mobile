@@ -72,6 +72,39 @@ const colors = {
     gold: "#D4A017",
   },
   radius: 2,
+  typography: {
+    displayFamily: "Syne_700Bold",
+    bodyFamily: "Manrope_400Regular",
+    bodySemiBold: "Manrope_600SemiBold",
+    monoFamily: "JetBrainsMono_400Regular",
+    sizes: {
+      hero: 52,
+      h1: 34,
+      h2: 28,
+      h3: 22,
+      h4: 18,
+      h5: 15,
+      body: 13,
+      small: 12,
+      micro: 10,
+      nano: 9,
+    },
+    lineHeights: {
+      tight: 1.1,
+      normal: 1.4,
+      relaxed: 1.6,
+    },
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 24,
+    xxxl: 32,
+    section: 40,
+  },
 };
 
 export default colors;
