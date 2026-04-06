@@ -36,6 +36,7 @@ export function PortraitFrame({ agentId, status, size = 52, accent }: PortraitFr
           source={source}
           style={{ width: size, height: size }}
           contentFit="cover"
+          contentPosition="top"
           placeholder={BLURHASH}
           transition={200}
           cachePolicy="memory-disk"

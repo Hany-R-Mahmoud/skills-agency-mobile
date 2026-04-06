@@ -63,6 +63,7 @@ export default function AgentDetailScreen() {
             source={portraitSource}
             style={StyleSheet.absoluteFill}
             contentFit="cover"
+            contentPosition="top"
             placeholder={PORTRAIT_BLURHASH}
             transition={300}
             cachePolicy="memory-disk"
