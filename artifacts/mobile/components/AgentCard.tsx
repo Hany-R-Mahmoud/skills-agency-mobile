@@ -1,9 +1,9 @@
 import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Agent } from "@/lib/types";
 import { useColors } from "@/hooks/useColors";
 import { getDepartmentBySlug, ACCENT_COLORS } from "@/lib/selectors";
-import { StatusPip } from "./StatusPip";
+import { PortraitFrame } from "./PortraitFrame";
 
 interface AgentCardProps {
   agent: Agent;
@@ -29,16 +29,7 @@ export function AgentCard({ agent, onPress, compact }: AgentCardProps) {
       ]}
       testID={`agent-card-${agent.id}`}
     >
-      <View style={[styles.portraitWrapper, { borderColor: accent + "55" }]}>
-        <Image
-          source={{ uri: agent.portraitUrl }}
-          style={styles.portrait}
-          defaultSource={require("@/assets/images/icon.png")}
-        />
-        <View style={[styles.pipWrapper]}>
-          <StatusPip status={agent.status} size={8} />
-        </View>
-      </View>
+      <PortraitFrame agentId={agent.id} status={agent.status} size={52} accent={accent} />
       <View style={styles.info}>
         <View style={styles.nameRow}>
           <Text style={[styles.name, { color: colors.textPrimary, fontFamily: "Syne_700Bold" }]}>
@@ -70,24 +61,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 2,
     marginBottom: 8,
-  },
-  portraitWrapper: {
-    width: 52,
-    height: 52,
-    borderRadius: 2,
-    borderWidth: 1,
-    overflow: "hidden",
-    position: "relative",
-  },
-  portrait: {
-    width: 52,
-    height: 52,
-    resizeMode: "cover",
-  },
-  pipWrapper: {
-    position: "absolute",
-    bottom: 3,
-    right: 3,
   },
   info: {
     flex: 1,

@@ -59,6 +59,6 @@
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
     "@expo-google-fonts/manrope": "^0.4.2",
     "@expo-google-fonts/syne": "^0.4.2",
-    "expo-clipboard": "^55.0.11"
+    "expo-clipboard": "^8.0.8"
   }
 }

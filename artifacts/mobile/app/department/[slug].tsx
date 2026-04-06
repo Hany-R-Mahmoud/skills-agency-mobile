@@ -1,6 +1,6 @@
+import { Image } from "expo-image";
 import React from "react";
 import {
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -19,9 +19,12 @@ import {
   getAgentsByDepartment,
   ACCENT_COLORS,
 } from "@/lib/selectors";
+import { getDepartmentHeroSource } from "@/lib/assets";
 import { AgentCard } from "@/components/AgentCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StatCard } from "@/components/StatCard";
+
+const HERO_BLURHASH = "L02_mQ00~q9Ft7-;ofM{9Fof9FRj";
 
 export default function DepartmentDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -42,6 +45,7 @@ export default function DepartmentDetailScreen() {
   }
 
   const accent = ACCENT_COLORS[dept.accent];
+  const heroSource = getDepartmentHeroSource(slug ?? "");
 
   return (
     <ScrollView
@@ -50,7 +54,18 @@ export default function DepartmentDetailScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={[styles.hero, { paddingTop: topPad }]}>
-        <Image source={{ uri: dept.heroImage }} style={styles.heroImage} resizeMode="cover" />
+        {heroSource ? (
+          <Image
+            source={heroSource}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            placeholder={HERO_BLURHASH}
+            transition={300}
+            cachePolicy="memory-disk"
+          />
+        ) : (
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: accent + "18" }]} />
+        )}
         <LinearGradient
           colors={[colors.surfaceVoid + "00", colors.surfaceVoid + "CC", colors.surfaceVoid]}
           style={StyleSheet.absoluteFill}
@@ -162,135 +177,32 @@ export default function DepartmentDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  notFound: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  notFoundText: {
-    fontSize: 16,
-  },
-  hero: {
-    height: 280,
-    position: "relative",
-    justifyContent: "flex-end",
-  },
-  heroImage: {
-    ...StyleSheet.absoluteFillObject,
-    opacity: 0.35,
-  },
+  container: { flex: 1 },
+  notFound: { flex: 1, alignItems: "center", justifyContent: "center" },
+  notFoundText: { fontSize: 16 },
+  hero: { height: 300, position: "relative", justifyContent: "flex-end" },
   backBtn: {
-    position: "absolute",
-    top: 16,
-    left: 16,
-    width: 36,
-    height: 36,
-    borderRadius: 2,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    position: "absolute", top: 16, left: 16,
+    width: 36, height: 36, borderRadius: 2, borderWidth: 1,
+    alignItems: "center", justifyContent: "center",
   },
-  heroContent: {
-    padding: 20,
-    paddingBottom: 16,
-    gap: 6,
-  },
-  accentBadge: {
-    alignSelf: "flex-start",
-    borderWidth: 1,
-    borderRadius: 2,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-  },
-  accentBadgeText: {
-    fontSize: 9,
-    letterSpacing: 2,
-  },
-  heroTitle: {
-    fontSize: 28,
-    fontWeight: "800",
-    lineHeight: 32,
-  },
-  heroTagline: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  body: {
-    padding: 16,
-    gap: 2,
-  },
-  description: {
-    fontSize: 13,
-    lineHeight: 20,
-    marginBottom: 8,
-  },
-  metricsRow: {
-    flexDirection: "row",
-    gap: 8,
-    marginBottom: 4,
-  },
-  feedItem: {
-    borderLeftWidth: 2,
-    paddingLeft: 12,
-    paddingVertical: 10,
-    paddingRight: 12,
-    marginBottom: 6,
-    borderRadius: 2,
-    gap: 4,
-  },
-  feedText: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  feedTime: {
-    fontSize: 10,
-    letterSpacing: 0.5,
-  },
-  systemsCard: {
-    borderWidth: 1,
-    borderRadius: 2,
-    overflow: "hidden",
-    marginBottom: 4,
-  },
-  systemRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-  },
-  systemLabel: {
-    fontSize: 13,
-  },
-  systemStatus: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  systemPip: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-  },
-  systemStatusText: {
-    fontSize: 9,
-    letterSpacing: 1.5,
-  },
-  downloadBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    paddingVertical: 14,
-    borderWidth: 1,
-    borderRadius: 2,
-    marginTop: 12,
-  },
-  downloadBtnText: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
+  heroContent: { padding: 20, paddingBottom: 16, gap: 6 },
+  accentBadge: { alignSelf: "flex-start", borderWidth: 1, borderRadius: 2, paddingHorizontal: 10, paddingVertical: 3 },
+  accentBadgeText: { fontSize: 9, letterSpacing: 2 },
+  heroTitle: { fontSize: 28, fontWeight: "800", lineHeight: 32 },
+  heroTagline: { fontSize: 13, lineHeight: 18 },
+  body: { padding: 16, gap: 2 },
+  description: { fontSize: 13, lineHeight: 20, marginBottom: 8 },
+  metricsRow: { flexDirection: "row", gap: 8, marginBottom: 4 },
+  feedItem: { borderLeftWidth: 2, paddingLeft: 12, paddingVertical: 10, paddingRight: 12, marginBottom: 6, borderRadius: 2, gap: 4 },
+  feedText: { fontSize: 13, lineHeight: 18 },
+  feedTime: { fontSize: 10, letterSpacing: 0.5 },
+  systemsCard: { borderWidth: 1, borderRadius: 2, overflow: "hidden", marginBottom: 4 },
+  systemRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 14, paddingVertical: 12 },
+  systemLabel: { fontSize: 13 },
+  systemStatus: { flexDirection: "row", alignItems: "center", gap: 6 },
+  systemPip: { width: 6, height: 6, borderRadius: 3 },
+  systemStatusText: { fontSize: 9, letterSpacing: 1.5 },
+  downloadBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 14, borderWidth: 1, borderRadius: 2, marginTop: 12 },
+  downloadBtnText: { fontSize: 14, fontWeight: "600" },
 });

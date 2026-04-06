@@ -1,6 +1,6 @@
+import { Image } from "expo-image";
 import React from "react";
 import {
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -20,11 +20,14 @@ import {
   getRelatedAgents,
   ACCENT_COLORS,
 } from "@/lib/selectors";
+import { getPortraitSource } from "@/lib/assets";
 import { AgentCard } from "@/components/AgentCard";
 import { InvocationCard } from "@/components/InvocationCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SkillChip } from "@/components/SkillChip";
 import { StatusPip } from "@/components/StatusPip";
+
+const PORTRAIT_BLURHASH = "L02_mQ00~q9Ft7-;ofM{9Fof9FRj";
 
 export default function AgentDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -46,6 +49,7 @@ export default function AgentDetailScreen() {
   }
 
   const accent = dept ? ACCENT_COLORS[dept.accent] : colors.primary;
+  const portraitSource = getPortraitSource(agent.id);
 
   return (
     <ScrollView
@@ -54,9 +58,20 @@ export default function AgentDetailScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View style={[styles.heroWrapper, { paddingTop: topPad }]}>
-        <Image source={{ uri: agent.portraitUrl }} style={styles.heroPortrait} resizeMode="cover" />
+        {portraitSource ? (
+          <Image
+            source={portraitSource}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            placeholder={PORTRAIT_BLURHASH}
+            transition={300}
+            cachePolicy="memory-disk"
+          />
+        ) : (
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: accent + "22" }]} />
+        )}
         <LinearGradient
-          colors={[colors.surfaceVoid + "00", colors.surfaceVoid + "AA", colors.surfaceVoid]}
+          colors={[colors.surfaceVoid + "00", colors.surfaceVoid + "99", colors.surfaceVoid]}
           style={StyleSheet.absoluteFill}
         />
         <Pressable
@@ -197,163 +212,38 @@ export default function AgentDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  notFound: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  notFoundText: {
-    fontSize: 16,
-  },
-  heroWrapper: {
-    height: 320,
-    position: "relative",
-    justifyContent: "flex-end",
-  },
-  heroPortrait: {
-    ...StyleSheet.absoluteFillObject,
-    opacity: 0.4,
-  },
+  container: { flex: 1 },
+  notFound: { flex: 1, alignItems: "center", justifyContent: "center" },
+  notFoundText: { fontSize: 16 },
+  heroWrapper: { height: 360, position: "relative", justifyContent: "flex-end" },
   backBtn: {
-    position: "absolute",
-    top: 16,
-    left: 16,
-    width: 36,
-    height: 36,
-    borderRadius: 2,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    position: "absolute", top: 16, left: 16,
+    width: 36, height: 36, borderRadius: 2, borderWidth: 1,
+    alignItems: "center", justifyContent: "center",
   },
-  heroContent: {
-    padding: 20,
-    paddingBottom: 16,
-    gap: 6,
-  },
-  deptRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  deptLabel: {
-    fontSize: 9,
-    letterSpacing: 2,
-  },
-  agentName: {
-    fontSize: 34,
-    fontWeight: "800",
-    lineHeight: 38,
-  },
-  codenameRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  codeBadge: {
-    borderWidth: 1,
-    borderRadius: 2,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  codeText: {
-    fontSize: 10,
-    letterSpacing: 1.5,
-  },
-  statusText: {
-    fontSize: 10,
-    letterSpacing: 1.5,
-  },
-  role: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  body: {
-    padding: 16,
-    gap: 2,
-  },
-  voiceCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    padding: 14,
-    borderWidth: 1,
-    borderLeftWidth: 3,
-    borderRadius: 2,
-    marginBottom: 4,
-  },
-  voiceLine: {
-    flex: 1,
-    fontSize: 13,
-    lineHeight: 20,
-    fontStyle: "italic",
-  },
-  aboutText: {
-    fontSize: 13,
-    lineHeight: 20,
-  },
-  skillsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-  },
-  bestWhenItem: {
-    borderLeftWidth: 2,
-    paddingLeft: 12,
-    paddingVertical: 8,
-    marginBottom: 6,
-  },
-  bestWhenText: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  playbookCard: {
-    borderWidth: 1,
-    borderRadius: 2,
-    padding: 14,
-    marginBottom: 8,
-    gap: 6,
-  },
-  playbookTitle: {
-    fontSize: 15,
-    fontWeight: "700",
-  },
-  playbookDesc: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  achCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 10,
-    borderWidth: 1,
-    borderRadius: 2,
-    padding: 14,
-    marginBottom: 8,
-  },
-  achInfo: {
-    flex: 1,
-    gap: 4,
-  },
-  achTitle: {
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  achDesc: {
-    fontSize: 12,
-    lineHeight: 17,
-  },
-  downloadBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    paddingVertical: 14,
-    borderWidth: 1,
-    borderRadius: 2,
-    marginTop: 12,
-  },
-  downloadBtnText: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
+  heroContent: { padding: 20, paddingBottom: 16, gap: 6 },
+  deptRow: { flexDirection: "row", alignItems: "center" },
+  deptLabel: { fontSize: 9, letterSpacing: 2 },
+  agentName: { fontSize: 34, fontWeight: "800", lineHeight: 38 },
+  codenameRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  codeBadge: { borderWidth: 1, borderRadius: 2, paddingHorizontal: 8, paddingVertical: 3 },
+  codeText: { fontSize: 10, letterSpacing: 1.5 },
+  statusText: { fontSize: 10, letterSpacing: 1.5 },
+  role: { fontSize: 13, lineHeight: 18 },
+  body: { padding: 16, gap: 2 },
+  voiceCard: { flexDirection: "row", alignItems: "flex-start", padding: 14, borderWidth: 1, borderLeftWidth: 3, borderRadius: 2, marginBottom: 4 },
+  voiceLine: { flex: 1, fontSize: 13, lineHeight: 20, fontStyle: "italic" },
+  aboutText: { fontSize: 13, lineHeight: 20 },
+  skillsRow: { flexDirection: "row", flexWrap: "wrap" },
+  bestWhenItem: { borderLeftWidth: 2, paddingLeft: 12, paddingVertical: 8, marginBottom: 6 },
+  bestWhenText: { fontSize: 13, lineHeight: 18 },
+  playbookCard: { borderWidth: 1, borderRadius: 2, padding: 14, marginBottom: 8, gap: 6 },
+  playbookTitle: { fontSize: 15, fontWeight: "700" },
+  playbookDesc: { fontSize: 13, lineHeight: 18 },
+  achCard: { flexDirection: "row", alignItems: "flex-start", gap: 10, borderWidth: 1, borderRadius: 2, padding: 14, marginBottom: 8 },
+  achInfo: { flex: 1, gap: 4 },
+  achTitle: { fontSize: 13, fontWeight: "600" },
+  achDesc: { fontSize: 12, lineHeight: 17 },
+  downloadBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 14, borderWidth: 1, borderRadius: 2, marginTop: 12 },
+  downloadBtnText: { fontSize: 14, fontWeight: "600" },
 });

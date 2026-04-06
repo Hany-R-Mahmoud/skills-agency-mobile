@@ -1,7 +1,7 @@
+import { Image } from "expo-image";
 import React from "react";
 import {
   Dimensions,
-  FlatList,
   Platform,
   Pressable,
   ScrollView,
@@ -13,11 +13,13 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
-import { getAllDepartments, getSiteStats, ACCENT_COLORS } from "@/lib/selectors";
+import { getAllDepartments, getSiteStats } from "@/lib/selectors";
+import { HQ_HERO } from "@/lib/assets";
 import { DepartmentCard } from "@/components/DepartmentCard";
 import { StatCard } from "@/components/StatCard";
 
 const { width } = Dimensions.get("window");
+const HQ_HERO_BLURHASH = "L02_mQ00~q9Ft7-;ofM{9Fof9FRj";
 
 export default function HomeScreen() {
   const colors = useColors();
@@ -34,12 +36,21 @@ export default function HomeScreen() {
       contentContainerStyle={{ paddingBottom: bottomPad + 90 }}
       showsVerticalScrollIndicator={false}
     >
-      <LinearGradient
-        colors={[colors.surfaceVoid, colors.surfaceInset, colors.surfaceVoid]}
-        style={[styles.hero, { paddingTop: topPad + 20 }]}
-      >
+      <View style={[styles.hero, { paddingTop: topPad + 20 }]}>
+        <Image
+          source={HQ_HERO}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          placeholder={HQ_HERO_BLURHASH}
+          transition={400}
+          cachePolicy="memory-disk"
+        />
+        <LinearGradient
+          colors={[colors.surfaceVoid + "88", colors.surfaceVoid + "CC", colors.surfaceVoid]}
+          style={StyleSheet.absoluteFill}
+        />
         <View style={styles.heroInner}>
-          <View style={[styles.versionBadge, { borderColor: colors.primary + "44", backgroundColor: colors.primary + "11" }]}>
+          <View style={[styles.versionBadge, { borderColor: colors.primary + "55", backgroundColor: colors.primary + "11" }]}>
             <Text style={[styles.versionText, { color: colors.primary, fontFamily: "JetBrainsMono_400Regular" }]}>
               THE AGENCY v{stats.version}
             </Text>
@@ -52,8 +63,7 @@ export default function HomeScreen() {
           </Text>
           <View style={[styles.divider, { backgroundColor: colors.primary }]} />
         </View>
-        <View style={[styles.gridLines, { borderColor: colors.borderGhost }]} />
-      </LinearGradient>
+      </View>
 
       <View style={styles.statsRow}>
         <StatCard label="Agents" value={String(stats.totalAgents)} accent={colors.primary} />
@@ -63,7 +73,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.section}>
-        <View style={[styles.sectionHeader]}>
+        <View style={styles.sectionHeader}>
           <View style={[styles.sectionLine, { backgroundColor: colors.amber }]} />
           <Text style={[styles.sectionTitle, { color: colors.textSecondary, fontFamily: "JetBrainsMono_400Regular" }]}>
             DEPARTMENTS
@@ -102,110 +112,31 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   hero: {
+    minHeight: 300,
+    position: "relative",
     paddingHorizontal: 20,
     paddingBottom: 32,
-    position: "relative",
-    overflow: "hidden",
+    justifyContent: "flex-end",
   },
-  heroInner: {
-    zIndex: 1,
-  },
-  gridLines: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderWidth: 0,
-    opacity: 0.15,
-  },
+  heroInner: { zIndex: 1 },
   versionBadge: {
-    alignSelf: "flex-start",
-    borderWidth: 1,
-    borderRadius: 2,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    marginBottom: 16,
+    alignSelf: "flex-start", borderWidth: 1, borderRadius: 2,
+    paddingHorizontal: 10, paddingVertical: 4, marginBottom: 16,
   },
-  versionText: {
-    fontSize: 10,
-    letterSpacing: 2,
-  },
-  heroTitle: {
-    fontSize: 52,
-    fontWeight: "800",
-    lineHeight: 54,
-    letterSpacing: -1,
-    marginBottom: 14,
-  },
-  heroSub: {
-    fontSize: 14,
-    lineHeight: 20,
-    marginBottom: 20,
-    maxWidth: width * 0.72,
-  },
-  divider: {
-    width: 40,
-    height: 2,
-    borderRadius: 1,
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-  },
-  section: {
-    paddingHorizontal: 16,
-    paddingBottom: 8,
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    marginBottom: 12,
-    marginTop: 8,
-  },
-  sectionLine: {
-    width: 3,
-    height: 14,
-    borderRadius: 1,
-  },
-  sectionTitle: {
-    fontSize: 11,
-    letterSpacing: 2,
-    fontWeight: "600",
-  },
-  ctaBlock: {
-    margin: 16,
-    marginTop: 8,
-    padding: 20,
-    borderWidth: 1,
-    borderRadius: 2,
-    gap: 8,
-  },
-  ctaTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  ctaSub: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
-  ctaBtn: {
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 2,
-    alignItems: "center",
-    marginTop: 8,
-  },
-  ctaBtnText: {
-    fontSize: 14,
-    fontWeight: "600",
-    letterSpacing: 0.5,
-  },
+  versionText: { fontSize: 10, letterSpacing: 2 },
+  heroTitle: { fontSize: 52, fontWeight: "800", lineHeight: 54, letterSpacing: -1, marginBottom: 14 },
+  heroSub: { fontSize: 14, lineHeight: 20, marginBottom: 20, maxWidth: width * 0.72 },
+  divider: { width: 40, height: 2, borderRadius: 1 },
+  statsRow: { flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingVertical: 16 },
+  section: { paddingHorizontal: 16, paddingBottom: 8 },
+  sectionHeader: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 12, marginTop: 8 },
+  sectionLine: { width: 3, height: 14, borderRadius: 1 },
+  sectionTitle: { fontSize: 11, letterSpacing: 2, fontWeight: "600" },
+  ctaBlock: { margin: 16, marginTop: 8, padding: 20, borderWidth: 1, borderRadius: 2, gap: 8 },
+  ctaTitle: { fontSize: 18, fontWeight: "700" },
+  ctaSub: { fontSize: 13, lineHeight: 18 },
+  ctaBtn: { paddingVertical: 12, paddingHorizontal: 20, borderRadius: 2, alignItems: "center", marginTop: 8 },
+  ctaBtnText: { fontSize: 14, fontWeight: "600", letterSpacing: 0.5 },
 });

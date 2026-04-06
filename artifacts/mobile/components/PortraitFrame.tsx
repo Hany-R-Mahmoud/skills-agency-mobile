@@ -1,18 +1,24 @@
+import { Image } from "expo-image";
 import React from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { getPortraitSource } from "@/lib/assets";
 import { useColors } from "@/hooks/useColors";
 import { StatusPip } from "./StatusPip";
 import type { AgentStatus } from "@/lib/types";
 
 interface PortraitFrameProps {
-  uri: string;
+  agentId: string;
   status?: AgentStatus;
   size?: number;
   accent?: string;
 }
 
-export function PortraitFrame({ uri, status, size = 52, accent }: PortraitFrameProps) {
+const BLURHASH = "L02_mQ00~q9Ft7-;ofM{9Fof9FRj";
+
+export function PortraitFrame({ agentId, status, size = 52, accent }: PortraitFrameProps) {
   const colors = useColors();
+  const source = getPortraitSource(agentId);
+
   return (
     <View
       style={[
@@ -20,15 +26,23 @@ export function PortraitFrame({ uri, status, size = 52, accent }: PortraitFrameP
         {
           width: size,
           height: size,
-          borderColor: accent ? accent + "55" : colors.borderDefault,
+          borderColor: accent ? accent + "66" : colors.borderDefault,
+          backgroundColor: accent ? accent + "18" : colors.surfaceInset,
         },
       ]}
     >
-      <Image
-        source={{ uri }}
-        style={{ width: size, height: size, resizeMode: "cover" }}
-        defaultSource={require("@/assets/images/icon.png")}
-      />
+      {source ? (
+        <Image
+          source={source}
+          style={{ width: size, height: size }}
+          contentFit="cover"
+          placeholder={BLURHASH}
+          transition={200}
+          cachePolicy="memory-disk"
+        />
+      ) : (
+        <View style={[styles.fallback, { backgroundColor: accent ? accent + "22" : colors.surfaceInset }]} />
+      )}
       {status && (
         <View style={styles.pip}>
           <StatusPip status={status} size={8} />
@@ -44,6 +58,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: "hidden",
     position: "relative",
+  },
+  fallback: {
+    flex: 1,
   },
   pip: {
     position: "absolute",

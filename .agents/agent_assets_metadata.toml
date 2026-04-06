@@ -12,3 +12,159 @@ id = "coSlarO8kNu5LFXwOt783"
 uri = "file://artifacts/mobile/assets/images/splash.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "-v3dTjBhvlhx3pKo11Srz"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-co-pilot.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "sza00RFkla1ACmdHMZz2t"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-pilot.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "-OY7AYsBfBxC4wLTHr0o0"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-orchestrator.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "jYCW2hfrEgw1GsVwHuaDY"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-implementer.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "EXwkKoXhjHY1dbx3o4Xp4"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-architect.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "BbxVaNq0AJ2-9eWx0BvuA"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-data-ai.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "H_IX1EHIH5_oW3_H5Vyjb"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-performance.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "q16VgGZYN7JrbyoEMY87Q"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-impeccable.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Ua71Fv1x7Eib_zA3jumDv"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-stitch.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "sp-ZgBRI_qm4vxrNYY_Dl"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-diagrams.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "fu24mVerHSLD9qs5_-sd2"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-composer.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ahLTVuFZkGPpVD31eKHry"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-reviewer.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "egC46Gg0zWKjxGxLQK8xF"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-tester.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ebhpKLLC7BBltan02qvJo"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-debugging.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "7IU5pLyLWa2K4nUXw-Jhp"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-security.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "urEuZaGAQQanN5Miwj0fO"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-ops.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "aRmaUmeNl43RRFh6zey5z"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-docs.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "HdEDNt5VRgmB8OJMKJI8i"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-history.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ylbcpDrG597EtmO1tQbmc"
+uri = "file://artifacts/mobile/assets/images/portraits/agent-researcher.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "l62FtsXKGtFgHYWSH_9dm"
+uri = "file://artifacts/mobile/assets/images/departments/command-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "hehG6PvRKDbea9UGcH6_9"
+uri = "file://artifacts/mobile/assets/images/departments/engineering-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "kNN3evWjONvBoz1N7K-L6"
+uri = "file://artifacts/mobile/assets/images/departments/design-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "przf8ktz3IHi-ofCJ5fHk"
+uri = "file://artifacts/mobile/assets/images/departments/quality-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2Iw07nvIo4fNgFZh5LWHt"
+uri = "file://artifacts/mobile/assets/images/departments/security-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ouC6CQO3xuYh88TPKHVjE"
+uri = "file://artifacts/mobile/assets/images/departments/knowledge-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "4Z56BRzhNJ0lrAOkWBvmz"
+uri = "file://artifacts/mobile/assets/images/hq-hero.png"
+type = "image"
+title = "generated_image"
