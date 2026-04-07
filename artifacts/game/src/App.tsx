@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useGameStore } from "./store/gameStore";
 import { C } from "./lib/colors";
 
@@ -68,9 +68,9 @@ export default function App() {
 
   if (!player.onboardingComplete) {
     return (
-      <div style={{ height: "100dvh", display: "flex", flexDirection: "column", background: C.bg, fontFamily: "Manrope, sans-serif" }}>
+      <PhoneFrame>
         <Onboarding />
-      </div>
+      </PhoneFrame>
     );
   }
 
@@ -127,16 +127,7 @@ export default function App() {
   })();
 
   return (
-    <div
-      style={{
-        height: "100dvh",
-        display: "flex",
-        flexDirection: "column",
-        background: C.bg,
-        fontFamily: "Manrope, sans-serif",
-        overflow: "hidden",
-      }}
-    >
+    <PhoneFrame>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         {renderScreen()}
       </div>
@@ -152,6 +143,27 @@ export default function App() {
           onDismiss={() => {}}
         />
       )}
+    </PhoneFrame>
+  );
+}
+
+function PhoneFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        width: "min(430px, 100vw)",
+        height: "min(932px, 100dvh)",
+        display: "flex",
+        flexDirection: "column",
+        background: C.bg,
+        fontFamily: "Manrope, sans-serif",
+        overflow: "hidden",
+        position: "relative",
+        borderRadius: "min(2.5vw, 12px)",
+        boxShadow: "0 0 0 1px rgba(0,212,255,0.08), 0 0 60px rgba(0,0,0,0.8), 0 0 120px rgba(0,0,0,0.6)",
+      }}
+    >
+      {children}
     </div>
   );
 }
