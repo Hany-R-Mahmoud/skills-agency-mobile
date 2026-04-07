@@ -208,7 +208,7 @@ export function HQCommandFloor({ onNavigate }: HQCommandFloorProps) {
             Available Operations
           </h2>
           <button
-            onClick={() => onNavigate("operations")}
+            onClick={() => onNavigate("ops")}
             style={{ background: "none", border: "none", color: C.cyan, fontFamily: "JetBrains Mono, monospace", fontSize: 9, cursor: "pointer", textTransform: "uppercase", letterSpacing: "0.08em" }}
           >
             View All →
@@ -218,7 +218,7 @@ export function HQCommandFloor({ onNavigate }: HQCommandFloorProps) {
         <GlassCard
           accentColor={C.cyan}
           style={{ padding: 16, textAlign: "center" }}
-          onClick={() => onNavigate("operations")}
+          onClick={() => onNavigate("ops")}
         >
           <div style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 28, color: C.cyan }}>
             {availableOperationIds.length}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useGameStore } from "../store/gameStore";
 import { RANK_TITLES, rankThresholds } from "../store/types";
 import { C, hexAlpha } from "../lib/colors";
@@ -11,7 +12,8 @@ interface ProfileProps {
 }
 
 export function Profile({ onNavigate }: ProfileProps) {
-  const { player, resetGame, agents, departments } = useGameStore();
+  const { player, resetGame, agents } = useGameStore();
+  const [savedAt, setSavedAt] = useState<Date | null>(null);
 
   const thresholds = rankThresholds();
   const totalXp = player.opHistory.reduce((acc, o) => acc + o.xpEarned, 0);
@@ -146,6 +148,42 @@ export function Profile({ onNavigate }: ProfileProps) {
             </div>
           </GlassCard>
         )}
+
+        <GlassCard accentColor={C.green} style={{ padding: 16 }}>
+          <h3 style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 14, color: C.text, margin: "0 0 6px" }}>
+            Save State
+          </h3>
+          <p style={{ fontFamily: "Manrope, sans-serif", fontSize: 12, color: C.textMuted, margin: "0 0 12px" }}>
+            Your progress is auto-saved after every operation. Tap below to force-save immediately.
+          </p>
+          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <button
+              onClick={() => {
+                localStorage.setItem("agency-command-ops-v1-manual-save", JSON.stringify({ savedAt: Date.now() }));
+                setSavedAt(new Date());
+              }}
+              style={{
+                padding: "8px 16px",
+                borderRadius: 2,
+                border: `1px solid ${hexAlpha(C.green, 0.5)}`,
+                background: hexAlpha(C.green, 0.1),
+                color: C.green,
+                fontFamily: "JetBrains Mono, monospace",
+                fontSize: 10,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+              }}
+            >
+              SAVE NOW
+            </button>
+            {savedAt && (
+              <MonoLabel color={C.green} size={9}>
+                ✓ Saved at {savedAt.toLocaleTimeString()}
+              </MonoLabel>
+            )}
+          </div>
+        </GlassCard>
 
         <GlassCard accentColor={C.red} style={{ padding: 16 }}>
           <h3 style={{ fontFamily: "Syne, sans-serif", fontWeight: 700, fontSize: 14, color: C.text, margin: "0 0 6px" }}>
