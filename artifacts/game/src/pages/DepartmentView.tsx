@@ -1,7 +1,8 @@
 import { useGameStore } from "../store/gameStore";
-import type { DepartmentState, AgentState } from "../store/types";
+import type { DepartmentState, AgentState, CompletedOp } from "../store/types";
 import { DEPARTMENTS, DEPARTMENTS_BY_SLUG, ACCENT } from "../data/departments";
 import { AGENTS_BY_DEPT } from "../data/agents";
+import { OPERATIONS } from "../data/operations";
 import { C, hexAlpha } from "../lib/colors";
 import { MonoLabel } from "../components/MonoLabel";
 import { PortraitCard } from "../components/PortraitCard";
@@ -18,11 +19,13 @@ function DeptCard({
   dept,
   deptState,
   agents: agentStates,
+  recentOps,
   onNavigate,
 }: {
   dept: (typeof DEPARTMENTS)[0];
   deptState: DepartmentState;
   agents: Record<string, AgentState>;
+  recentOps: Array<{ op: typeof OPERATIONS[0]; completed: CompletedOp }>;
   onNavigate: (screen: string, params?: Record<string, string>) => void;
 }) {
   const accentColor = ACCENT[dept.accent];
@@ -94,16 +97,58 @@ function DeptCard({
           </div>
         )}
       </div>
+
+      {recentOps.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          <MonoLabel color={C.textMuted} size={8} style={{ display: "block", marginBottom: 6 }}>
+            RECENT OPERATIONS
+          </MonoLabel>
+          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+            {recentOps.map(({ op, completed }) => (
+              <div
+                key={completed.timestamp}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  padding: "5px 8px",
+                  background: hexAlpha(accentColor, 0.05),
+                  border: `1px solid ${hexAlpha(accentColor, 0.1)}`,
+                  borderRadius: 2,
+                }}
+              >
+                <MonoLabel color={C.textSec} size={8}>{op.title.replace("OPERATION: ", "")}</MonoLabel>
+                <MonoLabel color={C.gold} size={8}>+{completed.creditsEarned}cr</MonoLabel>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </GlassCard>
   );
 }
 
 export function DepartmentView({ departmentSlug, onNavigate, onBack }: DepartmentViewProps) {
-  const { agents, departments } = useGameStore();
+  const { agents, departments, player } = useGameStore();
 
   const depts = departmentSlug
     ? DEPARTMENTS.filter((d) => d.slug === departmentSlug)
     : DEPARTMENTS;
+
+  function getRecentOpsForDept(deptSlug: string) {
+    return player.opHistory
+      .filter((completed) => {
+        const op = OPERATIONS.find((o) => o.id === completed.operationId);
+        return op?.department === deptSlug;
+      })
+      .slice(-3)
+      .reverse()
+      .map((completed) => ({
+        op: OPERATIONS.find((o) => o.id === completed.operationId)!,
+        completed,
+      }))
+      .filter((item) => !!item.op);
+  }
 
   return (
     <div style={{ flex: 1, overflowY: "auto", background: C.bg }}>
@@ -145,6 +190,7 @@ export function DepartmentView({ departmentSlug, onNavigate, onBack }: Departmen
               dept={dept}
               deptState={deptState}
               agents={agents}
+              recentOps={getRecentOpsForDept(dept.slug)}
               onNavigate={onNavigate}
             />
           );
