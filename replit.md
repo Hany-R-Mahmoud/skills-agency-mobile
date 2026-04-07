@@ -41,5 +41,16 @@ Premium Expo/React Native mobile app — AI agent directory platform.
 - **Navigation**: 5-tab layout (HQ, Departments, Agents, Packs, Settings) + dynamic routes for department/[slug] and agent/[id]
 - **Key packages**: expo-linear-gradient, expo-haptics, expo-blur, @expo-google-fonts/syne, @expo-google-fonts/manrope, @expo-google-fonts/jetbrains-mono, @react-native-async-storage/async-storage
 
+### The Agency: Command Ops (`artifacts/game`)
+Standalone strategy-narrative web game built as React + Vite.
+- **Stack**: React 18, Vite, Zustand (localStorage persistence), TypeScript
+- **Design**: Same visual identity as mobile — Syne/Manrope/JetBrains Mono, same 6 accent colors, same dark cinematic theme
+- **Game loop**: Onboarding → HQ Command Floor → Deploy agents on operations → Make decisions → Resolve outcomes → Upgrade HQ → Rise in rank
+- **Content**: 19 agents, 6 departments, 10 operations with multi-phase decision trees, 4 story events, 8 relationship pairs, 10 HQ upgrades
+- **State**: Zustand store with localStorage persistence (key: `agency-command-ops-v1`)
+- **Navigation**: Client-side stack navigator with 6-tab bottom nav bar (no router)
+- **Portraits**: All 19 agent PNGs + hq-hero.png bundled in `src/assets/`
+- **Rank system**: 6 ranks from Junior Recruit to Director, XP-based
+
 ### Mockup Sandbox (`artifacts/mockup-sandbox`)
 Vite-based component preview server for canvas design work.
