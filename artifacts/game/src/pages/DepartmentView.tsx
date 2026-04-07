@@ -1,4 +1,5 @@
 import { useGameStore } from "../store/gameStore";
+import type { DepartmentState, AgentState } from "../store/types";
 import { DEPARTMENTS, DEPARTMENTS_BY_SLUG, ACCENT } from "../data/departments";
 import { AGENTS_BY_DEPT } from "../data/agents";
 import { C, hexAlpha } from "../lib/colors";
@@ -20,8 +21,8 @@ function DeptCard({
   onNavigate,
 }: {
   dept: (typeof DEPARTMENTS)[0];
-  deptState: ReturnType<typeof useGameStore>["departments"][string];
-  agents: ReturnType<typeof useGameStore>["agents"];
+  deptState: DepartmentState;
+  agents: Record<string, AgentState>;
   onNavigate: (screen: string, params?: Record<string, string>) => void;
 }) {
   const accentColor = ACCENT[dept.accent];

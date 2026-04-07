@@ -34,6 +34,8 @@ export function MissionPrep({ operationId, onDeploy, onBack }: MissionPrepProps)
   }
 
   function computeSynergyPreview(): Array<{ type: "synergy" | "rivalry"; agents: [string, string]; bonus: number; description: string }> {
+    const operation = op;
+    if (!operation) return [];
     const preview: Array<{ type: "synergy" | "rivalry"; agents: [string, string]; bonus: number; description: string }> = [];
     for (let i = 0; i < selectedIds.length; i++) {
       for (let j = i + 1; j < selectedIds.length; j++) {
@@ -47,12 +49,12 @@ export function MissionPrep({ operationId, onDeploy, onBack }: MissionPrepProps)
         }
       }
     }
-    for (const pair of op.synergies) {
+    for (const pair of operation.synergies) {
       if (selectedIds.includes(pair.agents[0]) && selectedIds.includes(pair.agents[1])) {
         preview.push({ type: "synergy", agents: pair.agents, bonus: pair.bonus, description: pair.description });
       }
     }
-    for (const pair of op.rivalries) {
+    for (const pair of operation.rivalries) {
       if (selectedIds.includes(pair.agents[0]) && selectedIds.includes(pair.agents[1])) {
         preview.push({ type: "rivalry", agents: pair.agents, bonus: pair.penalty, description: pair.description });
       }
