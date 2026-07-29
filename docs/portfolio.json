@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "slug": "skills-agency-mobile",
+  "title": {
+    "en": "Skills Agency Mobile",
+    "ar": "Skills Agency Mobile"
+  },
+  "summary": {
+    "en": "Native mobile app for The Agency, built with Expo, Expo Router, and React Native.",
+    "ar": "Native mobile app for The Agency, built with Expo, Expo Router, and React Native."
+  },
+  "status": "showcase",
+  "portfolio": true,
+  "category": "Mobile",
+  "tech_stack": [
+    "Expo",
+    "React Native",
+    "React",
+    "TypeScript"
+  ],
+  "features": [
+    {
+      "en": "React Native 0.81",
+      "ar": "React Native 0.81"
+    },
+    {
+      "en": "Android Studio with Android SDK installed",
+      "ar": "Android Studio with Android SDK installed"
+    },
+    {
+      "en": "The app resolves downloadable pack links to the live website at skills-agency.vercel.app.",
+      "ar": "The app resolves downloadable pack links to the live website at skills-agency.vercel.app."
+    },
+    {
+      "en": "Build artifacts, local machine metadata, and generated APK files are ignored by Git on purpose.",
+      "ar": "Build artifacts, local machine metadata, and generated APK files are ignored by Git on purpose."
+    }
+  ],
+  "progress": {
+    "en": "Classified as showcase-ready by Apex Yard; this snapshot reflects the current repository evidence.",
+    "ar": "Classified as showcase-ready by Apex Yard; this snapshot reflects the current repository evidence."
+  },
+  "issues": [
+    {
+      "en": "No test command is declared in package.json.",
+      "ar": "No test command is declared in package.json."
+    },
+    {
+      "en": "No conventional test directory was detected.",
+      "ar": "No conventional test directory was detected."
+    }
+  ],
+  "suggestions": [
+    {
+      "en": "Add a focused automated test command for the highest-risk behavior.",
+      "ar": "Add a focused automated test command for the highest-risk behavior."
+    },
+    {
+      "en": "Add reviewed screenshots and a fuller case study when visual evidence is available.",
+      "ar": "Add reviewed screenshots and a fuller case study when visual evidence is available."
+    }
+  ],
+  "commands": {
+    "install": "pnpm install"
+  },
+  "repository": {
+    "branch": "main",
+    "sync": "github",
+    "github": "https://github.com/Hany-R-Mahmoud/skills-agency-mobile"
+  },
+  "source": {
+    "workspace": "workspace/skills-agency-mobile",
+    "last_reviewed": "2026-07-29"
+  }
+}

@@ -85,3 +85,11 @@ pnpm typecheck
 
 - The app resolves downloadable pack links to the live website at [skills-agency.vercel.app](https://skills-agency.vercel.app/).
 - Build artifacts, local machine metadata, and generated APK files are ignored by Git on purpose.
+
+## Apex Yard portfolio snapshot
+
+- Status: showcase
+- Category: Mobile
+- Source of truth: [docs/portfolio.json](docs/portfolio.json)
+
+This section is maintained from repository evidence and should be updated with docs/portfolio.json when the project changes.
